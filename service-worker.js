@@ -1,5 +1,5 @@
 // ROM Face Check - offline helper
-const CACHE = 'rom-face-v11';
+const CACHE = 'rom-face-v12';
 const CDN = 'cdnjs.cloudflare.com';
 const PRECACHE = [
   './', './index.html', './manifest.json',
