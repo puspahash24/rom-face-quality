@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>ROM Face Quality Monitoring</title>
+<title>ROM QUALITY MONITORING NOA-KATA</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('rom_theme')||'green'}catch(e){document.documentElement.dataset.theme='green'}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -51,7 +51,7 @@ header .ttl{display:flex;flex-direction:column;min-width:0}
 .chk{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
 .chk input{width:18px;height:18px;flex-shrink:0;accent-color:var(--acc)}
 .chk:has(input:checked){border-color:var(--acc);outline:1px solid var(--acc)}
-#destOther{display:none;width:100%;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#destOther,#stOther,#edOther{display:none;width:100%;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .lock-btn{display:flex!important;align-items:center;justify-content:center;cursor:pointer;color:#222}
 .lock-btn.on{background:var(--acc)!important;color:var(--acc-ink)!important}
 *{box-sizing:border-box}
@@ -209,12 +209,12 @@ main>section>h2{font-size:18px;margin:0 0 4px}.sub h2{font-size:15px}
 <meta name="theme-color" content="#0d5c63">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ROM Face Check">
+<meta name="apple-mobile-web-app-title" content="ROM Quality">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
-<header><div class="ttl"><h1>ROM Face Quality Monitoring</h1><span id="status">Load a blasthole map to start</span></div>
+<header><div class="ttl"><h1>ROM QUALITY MONITORING NOA-KATA</h1><span id="status">Load a blasthole map to start</span></div>
 <div id="zoomWrap" role="group" aria-label="Interface size"><button id="zoomOut" class="ghost" title="Smaller" aria-label="Make the interface smaller">A&minus;</button><button id="zoomPct" class="ghost" title="Reset to 100%" aria-label="Reset the interface size">100%</button><button id="zoomIn" class="ghost" title="Larger" aria-label="Make the interface larger">A+</button></div>
 <div id="themeWrap"><button id="themeBtn" class="ghost" title="Change theme" aria-label="Change theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.300 0-1 .8-1.800 1.800-1.800H17a4 4 0 0 0 4-4C21 6.100 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7.500" r="1"/><circle cx="14.500" cy="7.500" r="1"/></svg></button><div id="themeMenu" hidden></div></div></header>
 <div id="map"></div>
@@ -277,7 +277,7 @@ main>section>h2{font-size:18px;margin:0 0 4px}.sub h2{font-size:15px}
   <h2>Destination</h2>
   <p class="note">Select the plant(s) this face is supplying ROM to. You can choose more than one.</p>
   <div id="destBox" class="dest"></div>
-  <input id="destOther" type="text" maxlength="40" placeholder="Stock name or dump name" autocomplete="off">
+  <input id="destOther" type="text" maxlength="40" placeholder="Type the dump / stock name, e.g. Jig Stock" aria-label="Dump or stock name" autocomplete="off">
 </div>
 
 <div class="sub">
@@ -327,6 +327,7 @@ main>section>h2{font-size:18px;margin:0 0 4px}.sub h2{font-size:15px}
   <div class="q4"><label>Fe %<input id="stFe" type="number" step="any" inputmode="decimal"></label><label>SiO2 %<input id="stSi" type="number" step="any" inputmode="decimal"></label><label>Al2O3 %<input id="stAl" type="number" step="any" inputmode="decimal"></label><label>P %<input id="stP" type="number" step="any" inputmode="decimal"></label></div>
   <p class="note" style="margin:10px 0 6px">Feeding to</p>
   <div id="stDest" class="dest"></div>
+  <input id="stOther" type="text" maxlength="40" placeholder="Type the dump / stock name, e.g. Jig Stock" aria-label="Dump or stock name" autocomplete="off">
   <div class="fields"><label>Description (optional) <input id="stDesc" type="text" maxlength="120" placeholder="Any extra information about this stock" autocomplete="off"></label></div>
   <div class="row"><label class="btn ghost">Take stock photo<input id="stPh" type="file" accept="image/*" capture="environment"></label><label class="btn ghost">Upload photo<input id="stPhUp" type="file" accept="image/*"></label><button id="stSave">Save stock entry</button></div>
   <div id="stMsg" class="note" style="color:var(--acc);font-weight:600"></div>
@@ -1199,14 +1200,39 @@ $('pitName').onchange=()=>{store('rom_pitName',$('pitName').value);if(photoImg||
 const PLANTS=['NDCMP','Wet Plant','IOPP Hopper','IOPP Jaw Crusher','C&S NOA','NIM METSO LT','KTM SANDVIK','KTM METSO','OUT-DUMP','Others'];
 // 'IOPP' kept only so entries saved or imported from the older app version still show in reports
 const RPT_PLANTS=['NDCMP','Wet Plant','IOPP Hopper','IOPP Jaw Crusher','IOPP','C&S NOA','NIM METSO LT','KTM SANDVIK','KTM METSO','OUT-DUMP','Others'];
-$('destBox').innerHTML=PLANTS.map(n=>`<label class="chk"><input type="checkbox" value="${escH(n)}"> ${escH(n)}</label>`).join('');
-function destList(){
-  return [...document.querySelectorAll('#destBox input:checked')].map(c=>{
-    if(c.value!=='Others')return c.value;
-    const o=$('destOther').value.trim();return o?'Others ('+o+')':'Others';});}
-$('destBox').onchange=()=>{
-  const oth=[...document.querySelectorAll('#destBox input')].find(c=>c.value==='Others').checked;
-  $('destOther').style.display=oth?'block':'none';if(!oth)$('destOther').value='';
+/* Named "Others": a dump / stock typed once is offered as its own tick box for the rest of the shift.
+   The names come from the entries saved (or imported by code) in the running shift, so the list clears itself when the shift changes.
+   Stored as 'Others (name)', the same as older versions. */
+let shiftOth=[],othShift=0,shCustom=[];
+const lowT=t=>String(t).trim().toLowerCase();
+const othName=d=>{const m=/^Others \((.*)\)$/.exec(d);return m?m[1].trim():'';};
+function othVal(raw){const o=String(raw).replace(/[,\s]+/g,' ').trim();if(!o)return 'Others';
+  const p=PLANTS.find(n=>n!=='Others'&&lowT(n)===lowT(o));if(p)return p;
+  return 'Others ('+(shiftOth.find(n=>lowT(n)===lowT(o))||o)+')';}
+function destHtml(dl){
+  const names=[...shiftOth];dl.map(othName).filter(Boolean).forEach(n=>{if(!names.some(x=>lowT(x)===lowT(n)))names.push(n);});
+  const on=v=>dl.some(d=>lowT(d)===lowT(v)),box=(v,l)=>`<label class="chk"><input type="checkbox" value="${escH(v)}"${on(v)?' checked':''}> <span style="min-width:0;overflow-wrap:anywhere">${escH(l)}</span></label>`;
+  return PLANTS.filter(n=>n!=='Others').map(n=>box(n,n)).join('')+names.map(n=>box('Others ('+n+')',n)).join('')+box('Others',names.length?'Others (new)':'Others');}
+const boxTicks=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(c=>c.value);
+const readDest=(id,inp)=>[...new Set(boxTicks(id).map(v=>v==='Others'?othVal($(inp).value):v))];
+function othShow(id,inp){const y=boxTicks(id).includes('Others');$(inp).style.display=y?'block':'none';if(!y)$(inp).value='';return y;}
+function setDest(id,inp,dl){$(id).innerHTML=destHtml(dl);othShow(id,inp);}
+async function refreshOth(){
+  if(!db)return;const cur=shiftExpiry(Date.now()),names=[];
+  const all=[...await getAll('reports'),...await getAll('stocks')].filter(r=>r.date&&shiftExpiry(r.date)===cur).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  all.forEach(r=>destOf(r).map(othName).filter(Boolean).forEach(n=>{if(!names.some(x=>lowT(x)===lowT(n)))names.push(n);}));
+  shiftOth=names;othShift=cur;
+  // keep whatever is ticked; a typed name that is now on the list moves to its own tick box
+  [['destBox','destOther'],['stDest','stOther']].forEach(([id,inp])=>{
+    const v=boxTicks(id).includes('Others')?othVal($(inp).value):'',known=v&&shiftOth.some(n=>lowT(n)===lowT(othName(v)));
+    setDest(id,inp,boxTicks(id).map(t=>t==='Others'&&known?v:t));});}
+// destination groups in the shift and compliance reports: each named dump / stock is its own line, just before 'Others'
+const othGroup=d=>{const n=othName(d);return !n?'':RPT_PLANTS.some(p=>lowT(p)===lowT(n))?d:(shCustom.find(x=>lowT(x)===lowT(n))||n);};
+const rptPls=()=>{const c=[...shCustom];((cpDraft&&cpDraft.extra)||[]).forEach(e=>{if(!RPT_PLANTS.includes(e.pl)&&!c.includes(e.pl))c.push(e.pl);});return[...RPT_PLANTS.slice(0,-1),...c,'Others'];};
+setDest('destBox','destOther',[]);
+const destList=()=>readDest('destBox','destOther');
+$('destBox').onchange=e=>{
+  if(othShow('destBox','destOther')&&e&&e.target&&e.target.value==='Others')$('destOther').focus();
   if(photoImg||nvOn())renderPreview();};
 $('destOther').oninput=()=>{if(photoImg||nvOn())renderPreview();};
 $('mrl').oninput=()=>{if(photoImg||nvOn())renderPreview();};
@@ -1284,7 +1310,7 @@ function logDetails(it){
   const t=[it.dest&&'Destination: '+it.dest,it.desc&&'Note: '+it.desc].filter(Boolean).join(' | ');
   return t?'<br><span>'+escH(t)+'</span>':'';}
 function renderLogList(){
-  if(!db)return;renderRecent();
+  if(!db)return;renderRecent();refreshOth();
   const tx=db.transaction('reports','readonly');
   const store=tx.objectStore('reports');
   const itemsReq=store.getAll();
@@ -1354,7 +1380,8 @@ async function readImg(f){let s,w,h;
   catch(_){s=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(f);});w=s.naturalWidth;h=s.naturalHeight;}
   const k=Math.min(1,1400/w),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(s,0,0,c.width,c.height);return c;}
 
-$('stDest').innerHTML=PLANTS.map(n=>`<label class="chk"><input type="checkbox" value="${escH(n)}"> ${escH(n)}</label>`).join('');
+setDest('stDest','stOther',[]);
+$('stDest').onchange=e=>{if(othShow('stDest','stOther')&&e.target.value==='Others')$('stOther').focus();};
 let stImg=null;{const m=recall('rom_mineName');if(PITS[m])$('stMine').value=m;}
 $('stPh').onchange=$('stPhUp').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{stImg=await readImg(f);say2('stMsg','Stock photo added.');}catch(err){stImg=null;say2('stMsg','Could not read this photo. Try again.');}
@@ -1362,7 +1389,7 @@ $('stPh').onchange=$('stPhUp').onchange=async e=>{const f=e.target.files[0];if(!
 let stBusy=false;
 $('stSave').onclick=async()=>{
   const name=$('stName').value.trim(),q=['stFe','stSi','stAl','stP'].map(i=>{const t=$(i).value.trim();return t===''?NaN:+t;}),
-    dest=[...document.querySelectorAll('#stDest input:checked')].map(c=>c.value);
+    dest=readDest('stDest','stOther');
   const mine=$('stMine').value;if(!mine){alert('Select the mine.');return;}
   const ore=$('stOre').value,oreOt=$('stOreOther').value.trim();if(!ore){alert('Select the ore type.');return;}if(ore==='Others'&&!oreOt){alert('Enter the ore type.');return;}
   const kind='Stock',reason='';
@@ -1385,7 +1412,7 @@ $('stSave').onclick=async()=>{
   const rec={date:now.toISOString(),uid:newUid(mine),kind,reason,desc:$('stDesc').value.trim(),name,mine,ore,oreOther:ore==='Others'?oreOt:'',fe:q[0],si:q[1],al:q[2],p:q[3],dest,img:c.toDataURL('image/jpeg',.88),text:kind+' '+name+' ('+mine+'): '+txt[1]+' | '+txt[2]};
   const tx=db.transaction('stocks','readwrite');tx.objectStore('stocks').add(rec);
   tx.oncomplete=()=>{say2('stMsg','Stock entry saved. It now appears as a source in the shift report.');
-    ['stName','stFe','stSi','stAl','stP','stDesc'].forEach(i=>$(i).value='');setOre('st','');document.querySelectorAll('#stDest input').forEach(c=>c.checked=false);stImg=null;renderExtra();shBuild();};
+    ['stName','stFe','stSi','stAl','stP','stDesc'].forEach(i=>$(i).value='');setOre('st','');setDest('stDest','stOther',[]);stImg=null;renderExtra();shBuild();};
   tx.onerror=()=>say2('stMsg','Could not save the stock entry.');};
 
 const SHL={A:'A shift (6 AM to 2 PM)',B:'B shift (2 PM to 10 PM)',C:'C shift (10 PM to 6 AM)'},SHS={A:6,B:14,C:22};
@@ -1402,7 +1429,9 @@ async function shBuild(){
   const srcs=[...fr.filter(r=>inW(r.date)).map(r=>({k:'f'+r.id,mine:r.mine||'',pit:r.pit||'',mrl:r.mrl||'',sched:r.sched||{},lbl:'Face '+[r.mine,r.pit,r.mrl&&'MRL '+r.mrl].filter(Boolean).join(' '),tm:tm(r.date),ore:oreMix(r.ore),hasOre:!!r.ore,oreLbl:r.ore?oreLabel(r.ore,r.oreOther):'',fe:parseFloat(r.fe),si:parseFloat(r.si),al:parseFloat(r.al),p:parseFloat(r.p),dest:r.destArr||(r.dest?r.dest.split(', '):[])})),
     ...st.filter(r=>inW(r.date)).map(r=>({k:'s'+r.id,mine:r.mine||'',nm:r.name||'',sched:r.sched||{},lbl:(r.kind||'Stock')+' '+r.name+(r.mine?' ('+r.mine+')':''),kind:r.kind||'Stock',tm:tm(r.date),ore:oreMix(r.ore),hasOre:!!r.ore,oreLbl:r.ore?oreLabel(r.ore,r.oreOther):'',fe:r.fe,si:r.si,al:r.al,p:r.p,dest:r.dest||[]}))];
   shRows=[];
-  RPT_PLANTS.forEach(pl=>srcs.forEach(s=>{if(s.dest.some(d=>d===pl||(pl==='Others'&&d.startsWith('Others'))))shRows.push({pl,s});}));
+  shCustom=[];srcs.forEach(s=>s.dest.forEach(d=>{const g=othGroup(d);if(g&&!shCustom.includes(g))shCustom.push(g);}));
+  rptPls().forEach(pl=>srcs.forEach(s=>{if(s.dest.some(d=>(othGroup(d)||d)===pl))shRows.push({pl,s});}));
+  {const v=$('cpPl').value;$('cpPl').innerHTML=[...PLANTS.slice(0,-1),...shCustom,'Others'].map(n=>`<option>${escH(n)}</option>`).join('');if(v)$('cpPl').value=v;if(!$('cpPl').value)$('cpPl').selectedIndex=0;}
   let h='',cur='';
   shRows.forEach((r,i)=>{if(r.pl!==cur){cur=r.pl;h+=`<b class="plhead">${escH(cur)}</b>`;}
     const key=r.pl+'|'+r.s.k;
@@ -1411,7 +1440,7 @@ async function shBuild(){
   shPrev();cpRender();}
 function shCalc(){
   const out=[];
-  RPT_PLANTS.forEach(pl=>{let T=0,ow=0;const a={fe:0,si:0,al:0,p:0},w={fe:0,si:0,al:0,p:0},oa={HO:0,BD:0,FO:0,SO:0,Others:0},src=[];
+  rptPls().forEach(pl=>{let T=0,ow=0;const a={fe:0,si:0,al:0,p:0},w={fe:0,si:0,al:0,p:0},oa={HO:0,BD:0,FO:0,SO:0,Others:0},src=[];
     document.querySelectorAll('#shSrc input').forEach(inp=>{const r=shRows[+inp.dataset.i],t=+inp.value||0;if(!r||r.pl!==pl||t<=0)return;
       T+=t;src.push({lbl:r.s.lbl,t,fe:r.s.fe,si:r.s.si,al:r.s.al,p:r.s.p,ore:r.s.hasOre?r.s.ore:null,oreLbl:r.s.oreLbl});
       ['fe','si','al','p'].forEach(k=>{if(!isNaN(r.s[k])){a[k]+=r.s[k]*t;w[k]+=t;}});
@@ -1465,7 +1494,7 @@ const xBtns=(s,id)=>`<div style="display:flex;flex-direction:column;gap:6px"><bu
 function shSummary(it){const rows=it.rows||[];if(!rows.length)return '';const T=rows.reduce((a,r)=>a+(r.T||0),0);
   return T+' trips — '+rows.map(r=>r.pl+' '+r.T).join(' · ');}
 async function renderExtra(){
-  if(!db)return;
+  if(!db)return;refreshOth();
   const st=(await getAll('stocks')).sort((a,b)=>b.id-a.id),sh=(await getAll('shifts')).sort((a,b)=>b.id-a.id);
   $('stList').innerHTML=st.length?st.map(it=>`<div class="log-item"><img class="log-thumb" src="${it.img}" alt=""><div class="log-info"><b class="ident">${escH([it.mine,it.name].filter(Boolean).join(' | '))}</b><b>Fe ${fx(it.fe,2)} | SiO2 ${fx(it.si,2)} | Al2O3 ${fx(it.al,2)} | P ${fx(it.p,3)}</b><span>${new Date(it.date).toLocaleString()}</span><br><span>To: ${escH((it.dest||[]).join(', ')||'-')}</span><br><span>Ore: ${it.ore?escH(oreLine(it.ore,it.oreOther)):'not set'}${it.uid?' | ID: '+escH(it.uid):''}${it.imported?' | Imported':''}</span></div>${xBtns('stocks',it.id)}</div>`).join(''):'No stock entries yet.';
   $('shList').innerHTML=sh.length?sh.map(it=>`<div class="log-item"><img class="log-thumb" src="${it.img}" alt=""><div class="log-info"><b>${SHL[it.shift]} | ${new Date(it.date).toLocaleDateString()}</b><span>${escH(shSummary(it))}</span></div>${xBtns('shifts',it.id)}</div>`).join(''):'No shift reports yet.';
@@ -1488,9 +1517,11 @@ function faceLines(it){
   if(it.ore)l.push('Ore type: '+oreLine(it.ore,it.oreOther));if(mp)l.push(mp);if(it.dest)l.push('Destination: '+it.dest);if(it.noPhoto)l.push('Quality source: Manual entry, face not accessible ('+it.noPhoto+')');descLines(it.desc).forEach(t=>l.push(t));l.push('Time: '+new Date(it.date).toLocaleString());return l;}
 async function redrawFace(old,upd){
   const im=await loadDataImg(old.img);if(!im)return null;
-  const top=im.height-(28+(faceLines(old).length-1)*30+14);if(top<50)return null;
+  let top=im.height-(28+(faceLines(old).length-1)*30+14);
+  if(top<50){if(!old.manual||top<-60)return null;top=0;} // manual entry with no photo or map: the image is only the text panel
+ 
   const lines=faceLines(upd),W=im.width,H=top+28+(lines.length-1)*30+14,c=document.createElement('canvas');c.width=W;c.height=H;
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,top,0,0,W,top);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);if(top)x.drawImage(im,0,0,W,top,0,0,W,top);
   x.fillStyle=repCol();x.fillRect(0,top,W,H-top);x.fillStyle='#fff';x.textBaseline='alphabetic';x.textAlign='left';
   lines.forEach((t,i)=>{let fs=i===1?28:22;const b=i<2?'bold ':'';x.font=b+fs+'px sans-serif';while(fs>14&&x.measureText(t).width>W-48){fs--;x.font=b+fs+'px sans-serif';}x.fillText(t,24,top+28+i*30);});
   const t=document.createElement('canvas');t.width=200;t.height=Math.round(200*H/W);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
@@ -1509,20 +1540,20 @@ function openEdit(sn,id){
   if(!db)return;
   db.transaction(sn).objectStore(sn).get(id).onsuccess=e=>{
     const it=e.target.result;if(!it)return;
-    const face=sn==='reports',dl=destOf(it),ov=dl.find(d=>d.startsWith('Others')),mm=ov&&/\((.*)\)/.exec(ov),ot=mm?mm[1]:'';
+    const face=sn==='reports',dl=destOf(it);
     const num=v=>(v===undefined||v===null||isNaN(v))?'':v;
     let h=`<h2>Edit ${face?'face report':'stock entry'}</h2>`;
     h+=face?`<div class="fields"><label>Mine <select id="edMine"><option value="">Select mine</option>${Object.keys(PITS).map(n=>`<option${n===it.mine?' selected':''}>${n}</option>`).join('')}</select></label><label>Pit <select id="edPit"></select></label><label>MRL of loading unit (m) <input id="edMrl" type="number" step="any" inputmode="decimal" value="${escH(it.mrl||'')}"></label></div>`
       :`<div class="fields"><label>Mine <select id="edSMine"><option value="">Select mine</option>${['Noamundi','Katamati'].map(n=>`<option${n===it.mine?' selected':''}>${n}</option>`).join('')}</select></label><label>Stock name <input id="edName" type="text" maxlength="40" value="${escH(it.name)}"></label></div><div class="q4"><label>Fe %<input id="edFe" type="number" step="any" inputmode="decimal" value="${num(it.fe)}"></label><label>SiO2 %<input id="edSi" type="number" step="any" inputmode="decimal" value="${num(it.si)}"></label><label>Al2O3 %<input id="edAl" type="number" step="any" inputmode="decimal" value="${num(it.al)}"></label><label>P %<input id="edP" type="number" step="any" inputmode="decimal" value="${num(it.p)}"></label></div>`;
     h+=`<div class="fields"><label>Ore type <select id="edOre">${oreOptions(it.ore)}</select></label><label id="edOreOtherL" style="display:${it.ore==='Others'?'block':'none'}">Other ore type <input id="edOreOther" type="text" maxlength="30" value="${escH(it.oreOther||'')}"></label></div>`;
     h+=`<div class="fields"><label>Description (optional) <input id="edDesc" type="text" maxlength="120" value="${escH(it.desc||'')}"></label></div>`;
-    h+=`<p class="note" style="margin:10px 0 6px">Feeding to</p><div class="dest">${PLANTS.map(n=>`<label class="chk"><input type="checkbox" value="${escH(n)}"${dl.some(d=>d===n||(n==='Others'&&d.startsWith('Others')))?' checked':''}> ${escH(n)}</label>`).join('')}</div><input id="edOther" type="text" maxlength="40" placeholder="Others: stock name or dump name" value="${escH(ot)}" style="width:100%;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"><div class="row" style="margin-top:12px"><button id="edSave">Save changes</button><button id="edCancel" class="ghost">Cancel</button></div><div id="edMsg" class="note warn"></div>`;
-    $('edBox').innerHTML=h;$('edOv').style.display='block';
+    h+=`<p class="note" style="margin:10px 0 6px">Feeding to</p><div id="edDest" class="dest">${destHtml(dl)}</div><input id="edOther" type="text" maxlength="40" placeholder="Type the dump / stock name, e.g. Jig Stock" aria-label="Dump or stock name" autocomplete="off"><div class="row" style="margin-top:12px"><button id="edSave">Save changes</button><button id="edCancel" class="ghost">Cancel</button></div><div id="edMsg" class="note warn"></div>`;
+    $('edBox').innerHTML=h;$('edOv').style.display='block';othShow('edDest','edOther');$('edDest').onchange=()=>othShow('edDest','edOther');
     if(face){const fill=sel=>{const m=$('edMine').value;$('edPit').innerHTML='<option value="">'+(m?'Select pit':'Select mine first')+'</option>'+(PITS[m]||[]).map(n=>`<option${n===sel?' selected':''}>${n}</option>`).join('');$('edPit').disabled=!m;};fill(it.pit);$('edMine').onchange=()=>fill('');}
     $('edOre').onchange=()=>{$('edOreOtherL').style.display=$('edOre').value==='Others'?'block':'none';};
     $('edCancel').onclick=()=>{$('edOv').style.display='none';};
     $('edSave').onclick=async()=>{
-      const d=[...document.querySelectorAll('#edBox .dest input:checked')].map(c=>{if(c.value!=='Others')return c.value;const o=$('edOther').value.trim();return o?'Others ('+o+')':'Others';});
+      const d=readDest('edDest','edOther');
       const old={...it},fail=t=>{$('edMsg').textContent=t;};
       if($('edOre').value==='Others'&&!$('edOreOther').value.trim())return fail('Enter the ore type.');
       it.ore=$('edOre').value;it.oreOther=it.ore==='Others'?$('edOreOther').value.trim():'';
@@ -1566,11 +1597,11 @@ const QVC_PLANT={'Wet Plant':'WET','IOPP':'IOPP','NDCMP':'NDCMP','C&S NOA':'ISS'
 function qvcMessage(rows,date,shift){
   const r4=(v,n)=>(v===undefined||v===null||isNaN(v))?null:+(+v).toFixed(n);
   // the Quality Value Chain app has one IOPP plant: combine IOPP Hopper + IOPP Jaw Crusher (trip-weighted)
-  const ip=rows.filter(r=>/^IOPP/.test(r.pl)&&r.T>0);
+  const ip=rows.filter(r=>/^IOPP( Hopper| Jaw Crusher)?$/.test(r.pl)&&r.T>0);
   if(ip.length>1||(ip.length===1&&ip[0].pl!=='IOPP')){const T=ip.reduce((a,r)=>a+r.T,0),wq=k=>{let a=0,w=0;ip.forEach(r=>{if(!isNaN(r[k])){a+=r[k]*r.T;w+=r.T;}});return w?a/w:NaN;};
     let ore=null,ow=0;const oa={};ip.forEach(r=>{if(r.ore){ow+=r.T;ORE_KEYS.forEach(k=>{oa[k]=(oa[k]||0)+r.ore[k]*r.T;});}});if(ow)ore=Object.fromEntries(ORE_KEYS.map(k=>[k,oa[k]/ow]));
     const m={pl:'IOPP',T,fe:wq('fe'),si:wq('si'),al:wq('al'),p:wq('p'),ore,parts:ip.map(r=>r.pl.replace('IOPP ','')+' '+r.T).join(', ')};
-    rows=[...rows.filter(r=>!/^IOPP/.test(r.pl)),m];}
+    rows=[...rows.filter(r=>!/^IOPP( Hopper| Jaw Crusher)?$/.test(r.pl)),m];}
   const pr=rows.filter(r=>QVC_PLANT[r.pl]&&r.T>0), other=rows.filter(r=>!QVC_PLANT[r.pl]&&r.T>0);
   if(!pr.length)return null;
   const o={v:1,d:date,s:shift,r:pr.map(r=>{const x={p:QVC_PLANT[r.pl],n:r.T,q:[r4(r.fe,2),r4(r.si,2),r4(r.al,2),r4(r.p,3)]};if(r.ore)x.o=ORE_KEYS.map(k=>r4(r.ore[k],1));return x;})};
@@ -1601,7 +1632,8 @@ async function purgeOld(){
     await new Promise(res=>{tx.oncomplete=res;tx.onerror=res;tx.onabort=res;});n+=old.length;}
   if(n){renderLogList();renderExtra();shBuild();}}
 setInterval(purgeOld,5*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)purgeOld();});
+const othTick=()=>{if(db&&othShift!==shiftExpiry(Date.now()))refreshOth();};setInterval(othTick,60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){purgeOld();othTick();}});
 
 
 /* ---------- Ore type ---------- */
@@ -1729,7 +1761,7 @@ function schPlant(sch,pl){return sch.p.find(p=>p.pl===pl)||null;}
 function schItems(sch){const tol=+$('schTol').value||10,items=[],trips=i=>+((document.querySelector('#shSrc input[data-i="'+i+'"]')||{}).value)||0;
   const mineOf=c=>MINEC[c]||'';
   const fed={};shRows.forEach((r,i)=>{(fed[r.pl]=fed[r.pl]||[]).push({r,i});});
-  const pls=RPT_PLANTS.filter(pl=>schPlant(sch,pl)||fed[pl]);
+  const pls=rptPls().filter(pl=>schPlant(sch,pl)||fed[pl]);
   pls.forEach(pl=>{const P=schPlant(sch,pl)||{pl,r:[],a:[]},list=fed[pl]||[];
     const rs=P.r.map((it,i)=>({pl,key:'r:'+i,lbl:it[0],mine:mineOf(it[3]),type:it[4]==='S'?'Stock':'Face',trips:0,tripsC:0,cf:[],sched:+it[2]||0,extra:false,via:[]}));
     const as=(P.a||[]).map((it,i)=>({pl,key:'a:'+i,lbl:it[0],mine:mineOf(it[1]),type:it[2]==='S'?'Stock':'Face',trips:0,tripsC:0,cf:[],sched:0,alt:true,extra:false,via:[]}));
@@ -1768,7 +1800,7 @@ function cpItems(){
   return items;}
 function cpCompute(){
   const sch=schFor(),items=cpItems(),plants=[],act=sch?shCalc():[];
-  RPT_PLANTS.forEach(pl=>{const it=items.filter(x=>x.pl===pl);if(!it.length)return;
+  rptPls().forEach(pl=>{const it=items.filter(x=>x.pl===pl);if(!it.length)return;
     const T=it.reduce((a,x)=>a+x.trips,0),S=it.reduce((a,x)=>a+(+x.sched||0),0);
     const rows=it.map(x=>{const act=T?x.trips/T*100:0,plan=S>0?(+x.sched||0)/S*100:null,
       status=x.alt?'Alternate':x.trips>0?((plan!==null&&plan<=0)?'Unscheduled':'Operated'):((+x.sched||0)>0?'Not operated':'No feed');
@@ -1789,13 +1821,13 @@ function cpCompute(){
 function cpRender(){
   if(!$('cpSrc'))return;cpLoad();schUI();
   const sch=schFor();if(sch){cpRenderSch(sch);return;}
-  const items=cpItems(),pls=RPT_PLANTS.filter(pl=>items.some(x=>x.pl===pl));let h='';
+  const items=cpItems(),pls=rptPls().filter(pl=>items.some(x=>x.pl===pl));let h='';
   pls.forEach(pl=>{h+=`<b class="plhead">${escH(pl)}</b>${items.some(x=>x.pl===pl&&!x.extra&&x.trips>0)?`<button type="button" class="cfall" data-allc="${escH(pl)}">All conformable</button>`:''}`;
     items.filter(x=>x.pl===pl).forEach(x=>{h+=`<div class="src"><span><span class="srcname">${escH(x.lbl)}</span><br><small class="note">${x.extra?'Scheduled, not operated':'Trips fed: '+x.trips}</small></span><span class="cfrow">${x.extra?'':cfSel(pl,x.key.slice(pl.length+1),false)}<span style="display:flex;gap:6px;align-items:center"><input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Sched %" data-ck="${escH(x.key)}" value="${x.sched==null?'':x.sched}">${x.extra?`<button class="cpDel ghost" data-xi="${x.xi}" style="padding:4px 8px" aria-label="Remove">\u00d7</button>`:''}</span></span></div>`;});});
   $('cpSrc').innerHTML=h||'<p class="note">No faces or stocks with a destination in this shift yet. You can still add scheduled ones below.</p>';
   cpPrev();}
 function cpRenderSch(sch){const items=schItems(sch);let h='';
-  const pls=RPT_PLANTS.filter(pl=>items.some(x=>x.pl===pl));
+  const pls=rptPls().filter(pl=>items.some(x=>x.pl===pl));
   pls.forEach(pl=>{const P=schPlant(sch,pl)||{r:[],a:[]},fed=shRows.map((r,i)=>({r,i})).filter(o=>o.r.pl===pl);
     h+=`<b class="plhead">${escH(pl)}</b>${fed.length?`<button type="button" class="cfall" data-allc="${escH(pl)}">All conformable</button>`:''}<div class="schplan">Scheduled: ${P.r.map(r=>escH(r[0])+' '+r[2]+'%').join(', ')||'none'}${P.a&&P.a.length?' | Alternate: '+P.a.map(a=>escH(a[0])).join(', '):''}</div>`;
     fed.forEach(({r,i})=>{const t=+((document.querySelector('#shSrc input[data-i="'+i+'"]')||{}).value)||0,mk=pl+'|'+r.s.k,ov=cpDraft.map[mk]||'';
@@ -1922,9 +1954,7 @@ async function renderRecent(){
 $('recentFaces').onclick=e=>{const b=e.target.closest('.chipR');if(!b)return;const r=recentList[+b.dataset.i];if(!r)return;
   if(PITS[r.mine]){$('mineName').value=r.mine;store('rom_mineName',r.mine);fillPits(r.pit);store('rom_pitName',r.pit||'');}
   $('mrl').value=r.mrl||'';
-  const dl=r.destArr||(r.dest?r.dest.split(', '):[]),ov=dl.find(d=>d.startsWith('Others')),mm=ov&&/\((.*)\)/.exec(ov);
-  document.querySelectorAll('#destBox input').forEach(c=>{c.checked=dl.some(d=>d===c.value||(c.value==='Others'&&d.startsWith('Others')));});
-  $('destBox').onchange();if(mm)$('destOther').value=mm[1];
+  setDest('destBox','destOther',destOf(r));
   setOre('face',r.ore,r.oreOther);
   if(photoImg||nvOn())renderPreview();};
 async function storeImported(o){

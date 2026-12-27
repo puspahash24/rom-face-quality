@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "ROM Quality Monitoring",
+  "name": "ROM QUALITY MONITORING NOA-KATA",
   "short_name": "ROM Quality",
   "description": "Shows the expected ROM grade at the loading face from blasthole data, with a one-image report.",
   "start_url": "./",
